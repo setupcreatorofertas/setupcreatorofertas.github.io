@@ -211,6 +211,15 @@ function fotoCard(ctx, img, x, y, w, h, r = 36) {
   ctx.restore();
 }
 function precoBloco(ctx, x, y, preco, antigo, grande) {
+  { // encolhe o preço se ele + o selo de % não couberem na largura
+    const W = ctx.canvas.width, temD = antigo && antigo > preco;
+    for (let i = 0; i < 12; i++) {
+      ctx.font = `600 ${grande * 0.32}px ${BODY}`; const por = ctx.measureText("por ").width;
+      ctx.font = `800 ${grande}px ${DISPLAY}`; const pw = ctx.measureText(brl(preco)).width;
+      let dw = 0; if (temD) { ctx.font = `800 ${grande * 0.3}px ${DISPLAY}`; dw = 22 + ctx.measureText("−00%").width + 36; }
+      if (x + por + pw + dw <= W - 48) break; grande *= 0.93;
+    }
+  }
   // y = linha de base do preço grande
   if (antigo && antigo > preco) {
     ctx.font = `600 ${grande * 0.32}px ${BODY}`; ctx.fillStyle = C.muted;
