@@ -82,6 +82,7 @@ textarea { resize: vertical; min-height: 60px; }
           <option>MENOR PREÇO</option>
           <option>OFERTA RELÂMPAGO</option>
           <option>COM CUPOM</option>
+          <option>MAIS VENDIDO</option>
           <option value="">Sem selo</option>
         </select>
       </div>
@@ -279,8 +280,9 @@ async function desenhar() {
     ls.forEach((l, i) => ctx.fillText(l, 72, y + i * (story ? 64 : 54)));
     y += (ls.length - 1) * (story ? 64 : 54) + (story ? 220 : 170);
     precoBloco(ctx, 72, y, preco, antigo, story ? 150 : 118);
-    if (extra) { ctx.font = `700 ${story ? 44 : 36}px ${BODY}`; ctx.fillStyle = C.green; ctx.fillText(extra, 72, y + (story ? 76 : 60)); }
-    const by = story ? H - 300 : H - 110;
+    let fim = y + 20;
+    if (extra) { ctx.font = `700 ${story ? 44 : 36}px ${BODY}`; ctx.fillStyle = C.green; ctx.fillText(extra, 72, y + (story ? 76 : 60)); fim = y + (story ? 96 : 76); }
+    const by = Math.min(story ? H - 200 : H - 100, Math.max(story ? H - 300 : H - 110, fim + 40));
     pill(ctx, W / 2, by, story ? 100 : 80, cta, C.white, C.ink, `800 ${story ? 42 : 36}px ${DISPLAY}`, 44, "center");
   } else {
     const story = formato === "capaReels";
@@ -288,7 +290,10 @@ async function desenhar() {
     const imgs = await Promise.all(ids.map((v, i) => loadImg(i === 0 && fotoPropria ? fotoPropria : PRODUTOS[+v].imagem)));
     const topo = story ? 200 : 90;
     cabecalho(ctx, W, topo);
-    const size = story ? 132 : 112;
+    let size = story ? 132 : 112;
+    { const limpo = ($("titulo").value.trim() || "Seu título").replace(/\*/g, "");
+      ctx.font = `800 ${size}px ${DISPLAY}`;
+      while (size > 72 && linhas(ctx, limpo + " x", W - 144, 99).length > 3) { size -= 6; ctx.font = `800 ${size}px ${DISPLAY}`; } }
     const ty = story ? 470 : 300;
     const n = titulo(ctx, $("titulo").value.trim() || "Seu título", 72, ty, W - 144, size, 3);
     let y = ty + (n - 1) * size * 1.02 + (story ? 90 : 76);
