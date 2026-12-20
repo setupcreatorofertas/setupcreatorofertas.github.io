@@ -250,7 +250,7 @@ function titulo(ctx, texto, x, y, maxW, size, maxL, align = "left") {
     let lx = align === "center" ? x - ctx.measureText(l).width / 2 : x;
     const ly = y + i * size * 1.02;
     // avança pos no texto limpo
-    const start = limpo.indexOf(l.replace(/…$/, ""), pos); const base = start < 0 ? pos : start;
+    const start = limpo.indexOf(l.replace(/…$/, ""), pos); let base = start < 0 ? pos : start; if (start < 0) while (limpo[base] === " ") base++;
     for (let k = 0; k < l.length; k++) {
       const ch = l[k]; ctx.fillStyle = marcados[base + k] ? C.orange : C.white;
       ctx.fillText(ch, lx, ly); lx += ctx.measureText(ch).width;
